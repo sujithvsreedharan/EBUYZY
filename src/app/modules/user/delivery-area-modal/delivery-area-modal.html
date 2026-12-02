@@ -167,14 +167,16 @@
             {{ result.message || 'Store Unavailable' }}
           </h2>
           <p class="text-xs text-gray-500 dark:text-gray-400">
-            {{ result.description || 'Sorry! This store does not currently serve your location. Please select another nearby store.' }}
+            {{ result.description || 'Sorry! This store does not currently serve your location. Please select another
+            nearby store.' }}
           </p>
         </div>
 
         @if (result.distanceKm > 0 && result.serviceRadiusKm) {
         <div
           class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs text-rose-800 dark:text-rose-300">
-          Your location is approximately <strong>{{ result.distanceKm }} km away</strong>@if (result.storeName) { from {{ result.storeName }} } (delivery radius: {{ result.serviceRadiusKm }} km).
+          Your location is approximately <strong>{{ result.distanceKm }} km away</strong>@if (result.storeName) { from
+          {{ result.storeName }} } (delivery radius: {{ result.serviceRadiusKm }} km).
         </div>
         }
 
@@ -204,7 +206,8 @@
         <div class="space-y-1">
           <h2 class="text-lg font-bold text-gray-900 dark:text-white">Location Access Needed</h2>
           <p class="text-xs text-gray-500 dark:text-gray-400 max-w-xs mx-auto">
-            {{ errorMessage() || 'GPS location was unavailable. Please allow location access to check store availability.' }}
+            {{ errorMessage() || 'GPS location was unavailable. Please allow location access to check store
+            availability.' }}
           </p>
         </div>
 
@@ -214,10 +217,7 @@
             <span>📍</span>
             <span>Allow GPS &amp; Try Again</span>
           </button>
-          <button type="button" (click)="fallbackToNetworkLocation()"
-            class="w-full py-2.5 px-4 rounded-xl border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-xs font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-            Detect Via Network / IP
-          </button>
+
           <button type="button" (click)="closeModal()"
             class="text-xs text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 underline underline-offset-2">
             Skip for now &bull; Browse store
