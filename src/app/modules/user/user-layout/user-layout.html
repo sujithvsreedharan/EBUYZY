@@ -121,8 +121,17 @@
             }
           </div>
           <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 flex items-center gap-1">
-            <span>{{ deliveryService.hasVerifiedLocation() ? 'Pin: ' + (deliveryService.selectedLocation()?.pincode ||
-              deliveryService.selectedLocation()?.locality) : 'Check delivery availability' }}</span>
+            @if (deliveryService.hasVerifiedLocation()) {
+              @if (deliveryService.selectedLocation()?.latitude != null && deliveryService.selectedLocation()?.longitude != null) {
+              <span class="font-mono text-gray-600 dark:text-gray-300">
+                GPS: {{ deliveryService.selectedLocation()!.latitude!.toFixed(6) }}, {{ deliveryService.selectedLocation()!.longitude!.toFixed(6) }}
+              </span>
+              } @else {
+              <span>{{ deliveryService.selectedLocation()?.pincode || deliveryService.selectedLocation()?.locality }}</span>
+              }
+            } @else {
+              <span>Check delivery availability</span>
+            }
             <span class="text-[#FF9500] font-bold underline underline-offset-2 ml-1">{{
               deliveryService.hasVerifiedLocation() ? 'Change' : 'Add location' }}</span>
           </p>
@@ -383,13 +392,15 @@
           <span class="font-bold text-gray-900 dark:text-white">
             Delivering to: {{ deliveryService.selectedLocation()?.locality }}
           </span>
-          <span class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold ml-1">
-            @if (deliveryService.selectedLocation()?.pincode) {
-            (✓ {{ deliveryService.selectedLocation()?.pincode }})
-            } @else if (deliveryService.selectedLocation()?.distanceKm != null) {
-            <!-- (✓ {{ deliveryService.selectedLocation()?.distanceKm }} km) -->
-            }
+          @if (deliveryService.selectedLocation()?.latitude != null && deliveryService.selectedLocation()?.longitude != null) {
+          <span class="text-[11px] text-emerald-700 dark:text-emerald-400 font-mono font-semibold ml-1">
+            ({{ deliveryService.selectedLocation()!.latitude!.toFixed(5) }}, {{ deliveryService.selectedLocation()!.longitude!.toFixed(5) }})
           </span>
+          } @else if (deliveryService.selectedLocation()?.pincode) {
+          <span class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold ml-1">
+            (✓ {{ deliveryService.selectedLocation()?.pincode }})
+          </span>
+          }
           } @else {
           <span class="font-bold text-amber-800 dark:text-amber-300">
             📍 Please add your delivery location
