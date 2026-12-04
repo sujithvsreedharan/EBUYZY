@@ -38,7 +38,7 @@ export class CategoryService {
       `${this.apiUrl}/api/getCategories`,
       {}
     ).pipe(
-      tap((res) => console.log('CategoryService getCategories raw response:', res)),
+      // tap((res) => console.log('CategoryService getCategories raw response:', res)),
       map((res) => {
         const items = (res && Array.isArray(res.data) ? res.data : Array.isArray(res) ? res : []) as any[];
         return items.map((c) => ({

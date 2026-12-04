@@ -72,7 +72,7 @@ export class DeliveryAreaModal {
     this.errorMessage.set(null);
     this.currentStep.set('checking');
 
-    console.log('[DeliveryModal] GPS button clicked');
+    // console.log('[DeliveryModal] GPS button clicked');
 
     if (typeof navigator === 'undefined' || !('geolocation' in navigator)) {
       console.error('[GPS] Geolocation is not supported by this browser');
@@ -87,15 +87,15 @@ export class DeliveryAreaModal {
         const longitude = position.coords.longitude;
 
         // Print coordinates in browser console
-        console.log('========== GPS LOCATION ==========');
-        console.log('Latitude:', latitude);
-        console.log('Longitude:', longitude);
-        console.log('Accuracy:', position.coords.accuracy, 'meters');
-        console.log('Full Coordinates:', {
-          latitude,
-          longitude
-        });
-        console.log('==================================');
+        // console.log('========== GPS LOCATION ==========');
+        // console.log('Latitude:', latitude);
+        // console.log('Longitude:', longitude);
+        // console.log('Accuracy:', position.coords.accuracy, 'meters');
+        // console.log('Full Coordinates:', {
+        //   latitude,
+        //   longitude
+        // });
+        // console.log('==================================');
 
         this.detectedCoords.set({
           lat: latitude,
@@ -168,12 +168,12 @@ export class DeliveryAreaModal {
 
   // Sends coordinates directly to backend /api/getStoreDetails API
   verifyWithBackend(latitude: number, longitude: number): void {
-    console.log('[DeliveryModal] Calling backend /api/getStoreDetails with coordinates:', { latitude, longitude });
+    // console.log('[DeliveryModal] Calling backend /api/getStoreDetails with coordinates:', { latitude, longitude });
     this.detectedCoords.set({ lat: latitude, lng: longitude });
 
     this.deliveryService.checkAvailabilityWithApi(latitude, longitude).subscribe({
       next: (result) => {
-        console.log('[DeliveryModal] Backend /api/getStoreDetails response received:', result);
+        // console.log('[DeliveryModal] Backend /api/getStoreDetails response received:', result);
         this.checkResult.set(result);
         this.currentStep.set('result');
       },

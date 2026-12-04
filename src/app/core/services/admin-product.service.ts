@@ -184,7 +184,7 @@ export class AdminProductService {
       `${this.apiUrl}/api/getAllProducts`,
       { includeInactive: 1, pageSize: 50, ...params }
     ).pipe(
-      tap((res) => console.log('AdminProductService getAllProducts raw response:', res)),
+      // tap((res) => console.log('AdminProductService getAllProducts raw response:', res)),
       map((res) => {
         const items = (res && Array.isArray(res.products) ? res.products : []) as any[];
         const mapped = items.map((p) => this.mapApiProduct(p));
@@ -204,7 +204,7 @@ export class AdminProductService {
       `${this.apiUrl}/api/getHomePageProducts`,
       params
     ).pipe(
-      tap((res) => console.log('AdminProductService getHomePageProducts (offered products) raw response:', res)),
+      // tap((res) => console.log('AdminProductService getHomePageProducts (offered products) raw response:', res)),
       map((res) => {
         const items = (res && Array.isArray(res.offeredProducts) ? res.offeredProducts : []) as any[];
         const mapped = items.map((p) => this.mapApiProduct(p));
@@ -221,7 +221,7 @@ export class AdminProductService {
       `${this.apiUrl}/api/getAllProducts`,
       params
     ).pipe(
-      tap((res) => console.log('AdminProductService getAllProducts full response:', res)),
+      // tap((res) => console.log('AdminProductService getAllProducts full response:', res)),
       map((res) => {
         const items = (res && Array.isArray(res.products) ? res.products : []) as any[];
         const mapped = items.map((p) => this.mapApiProduct(p));
@@ -242,7 +242,7 @@ export class AdminProductService {
       `${this.apiUrl}/api/getHomePageProducts`,
       params
     ).pipe(
-      tap((res) => console.log('AdminProductService getHomePageProducts full response:', res)),
+      // tap((res) => console.log('AdminProductService getHomePageProducts full response:', res)),
       map((res) => {
         const items = (res && Array.isArray(res.offeredProducts) ? res.offeredProducts : []) as any[];
         const mapped = items.map((p) => this.mapApiProduct(p));
@@ -288,7 +288,7 @@ export class AdminProductService {
       `${this.apiUrl}/api/admin/updateStock`,
       body
     ).pipe(
-      tap((res) => console.log('AdminProductService updateStock API response:', res)),
+      // tap((res) => console.log('AdminProductService updateStock API response:', res)),
       map((res) => {
         const data = res.data;
         const list = this.productsSubject.value;
@@ -382,7 +382,7 @@ export class AdminProductService {
       `${this.apiUrl}/api/admin/addProduct`,
       payload
     ).pipe(
-      tap((res) => console.log('AdminProductService addProduct API response:', res)),
+      // tap((res) => console.log('AdminProductService addProduct API response:', res)),
       map((res) => {
         const createdProduct = this.mapApiProduct(res.data);
         const currentList = this.productsSubject.value;
@@ -424,7 +424,7 @@ export class AdminProductService {
       `${this.apiUrl}/api/admin/updateProduct`,
       payload
     ).pipe(
-      tap((res) => console.log('AdminProductService updateProduct API response:', res)),
+      // tap((res) => console.log('AdminProductService updateProduct API response:', res)),
       map((res) => {
         const updated = this.mapApiProduct(res.data);
         const list = this.productsSubject.value;
@@ -454,7 +454,7 @@ export class AdminProductService {
       `${this.apiUrl}/api/admin/deleteProduct`,
       { id: numId, hardDelete: hardDelete ? 1 : 0 }
     ).pipe(
-      tap((res) => console.log('AdminProductService deleteProduct API response:', res)),
+      // tap((res) => console.log('AdminProductService deleteProduct API response:', res)),
       map((res) => {
         const filtered = this.productsSubject.value.filter(p => p.id !== String(numId));
         this.persistProducts(filtered);

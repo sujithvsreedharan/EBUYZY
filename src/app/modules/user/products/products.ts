@@ -45,7 +45,7 @@ export class Products implements OnInit {
   ngOnInit(): void {
     this.categoryService.getCategories().subscribe({
       next: (response) => {
-        console.log('Categories in Products component:', response);
+        // console.log('Categories in Products component:', response);
         this.categories.set(response);
       },
       error: (error) => {
@@ -55,8 +55,8 @@ export class Products implements OnInit {
 
     this.productService.getAllProductsResponse().subscribe({
       next: (response) => {
-        console.log('Products page all products (Recordset 1):', response.products);
-        console.log('Products page total product count (Recordset 3):', response.totalRecords);
+        // console.log('Products page all products (Recordset 1):', response.products);
+        // console.log('Products page total product count (Recordset 3):', response.totalRecords);
         this.products.set(response.products);
         this.totalProductsCount.set(response.totalRecords);
       },

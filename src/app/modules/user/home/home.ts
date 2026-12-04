@@ -31,7 +31,7 @@ export class Home implements OnInit {
   ngOnInit(): void {
     this.categoryService.getCategories().subscribe({
       next: (response) => {
-        console.log('Categories in Home component:', response);
+        // console.log('Categories in Home component:', response);
         this.categories.set(response);
       },
       error: (error) => {
@@ -41,8 +41,8 @@ export class Home implements OnInit {
 
     this.productService.getHomePageProductsResponse().subscribe({
       next: (response) => {
-        console.log('Home offered products (Recordset 1):', response.offeredProducts);
-        console.log('Home total product count (Recordset 3):', response.totalProducts);
+        // console.log('Home offered products (Recordset 1):', response.offeredProducts);
+        // console.log('Home total product count (Recordset 3):', response.totalProducts);
         this.products.set(response.offeredProducts);
         this.totalProductsCount.set(response.totalProducts);
       },

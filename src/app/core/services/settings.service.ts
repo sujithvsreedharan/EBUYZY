@@ -138,7 +138,7 @@ export class SettingsService {
       `${this.apiUrl}/api/getStoreDetails`,
       payload
     ).pipe(
-      tap((res) => console.log('SettingsService getStoreDetails response:', res))
+      // tap((res) => console.log('SettingsService getStoreDetails response:', res))
     );
   }
 
