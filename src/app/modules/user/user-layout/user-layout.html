@@ -105,7 +105,7 @@
           <div class="flex items-center gap-1.5">
             @if (deliveryService.hasVerifiedLocation()) {
             <span class="font-bold text-gray-900 dark:text-gray-100 flex items-center gap-1">
-              <span>Delivering to: {{ deliveryService.selectedLocation()?.locality }}</span>
+              <span>Delivery Available Your Location</span>
             </span>
             <!-- <span
               class="text-[10px] text-emerald-800 dark:text-emerald-300 font-extrabold bg-emerald-100 dark:bg-emerald-950/80 px-1.5 py-0.2 rounded border border-emerald-300">
@@ -121,7 +121,7 @@
             }
           </div>
           <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 flex items-center gap-1">
-            @if (deliveryService.hasVerifiedLocation()) {
+            <!-- @if (deliveryService.hasVerifiedLocation()) {
               @if (deliveryService.selectedLocation()?.latitude != null && deliveryService.selectedLocation()?.longitude != null) {
               <span class="font-mono text-gray-600 dark:text-gray-300">
                 GPS: {{ deliveryService.selectedLocation()!.latitude!.toFixed(6) }}, {{ deliveryService.selectedLocation()!.longitude!.toFixed(6) }}
@@ -131,7 +131,7 @@
               }
             } @else {
               <span>Check delivery availability</span>
-            }
+            } -->
             <span class="text-[#FF9500] font-bold underline underline-offset-2 ml-1">{{
               deliveryService.hasVerifiedLocation() ? 'Change' : 'Add location' }}</span>
           </p>
@@ -386,21 +386,37 @@
     <button type="button" (click)="deliveryService.openModal()"
       class="w-full flex items-center justify-between gap-2 text-left focus-visible:outline-none">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="text-sm shrink-0">📍</span>
+       @if (deliveryService.hasVerifiedLocation()) {
+          <span
+            class="w-6 h-6 shrink-0 rounded-full bg-green-500 text-white flex items-center justify-center shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg"
+              class="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="3">
+              <path stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+        } @else {
+          <span class="text-sm shrink-0">📍</span>
+        }
         <div class="truncate leading-tight">
           @if (deliveryService.hasVerifiedLocation()) {
           <span class="font-bold text-gray-900 dark:text-white">
-            Delivering to: {{ deliveryService.selectedLocation()?.locality }}
+            Delivery Available in Your Location
           </span>
-          @if (deliveryService.selectedLocation()?.latitude != null && deliveryService.selectedLocation()?.longitude != null) {
+          <!-- @if (deliveryService.selectedLocation()?.latitude != null && deliveryService.selectedLocation()?.longitude != null) {
           <span class="text-[11px] text-emerald-700 dark:text-emerald-400 font-mono font-semibold ml-1">
             ({{ deliveryService.selectedLocation()!.latitude!.toFixed(5) }}, {{ deliveryService.selectedLocation()!.longitude!.toFixed(5) }})
           </span>
           } @else if (deliveryService.selectedLocation()?.pincode) {
           <span class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold ml-1">
             (✓ {{ deliveryService.selectedLocation()?.pincode }})
-          </span>
-          }
+          </span> 
+          }-->
           } @else {
           <span class="font-bold text-amber-800 dark:text-amber-300">
             📍 Please add your delivery location
